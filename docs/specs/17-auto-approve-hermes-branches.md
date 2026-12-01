@@ -37,7 +37,7 @@ Out of scope / non-goals:
   - `CHANGELOG.md`
 
 ### Inputs / outputs
-- Inputs: `pull_request_target` events for PRs into `main`.
+- Inputs: `pull_request` events for PRs into `main`. Packet 17 used `pull_request_target`. `docs/specs/20-maintenance-workflows-pull-request.md` changed the trigger to `pull_request`.
 - Outputs: an approving review when the PR author is the repository owner and the head branch starts with `codex/` or `hermes/`; otherwise the job is skipped.
 - Error handling: unchanged.
 
@@ -51,12 +51,12 @@ if: >-
 
 ## Acceptance criteria
 - AC1: The `auto-approve` job condition requires `github.event.pull_request.user.login == github.repository_owner` AND a head ref starting with `codex/` or `hermes/` (the OR is parenthesised so the owner check always applies).
-- AC2: The workflow trigger (`pull_request_target` on `main`), permissions (`pull-requests: write`), and approve step are unchanged, and the workflow YAML parses.
+- AC2: The workflow trigger (`pull_request_target` on `main` in packet 17, `pull_request` since packet 20), permissions (`pull-requests: write`), and approve step are unchanged, and the workflow YAML parses.
 - AC3: `tests/test_security_workflow_docs.py` asserts the full parenthesised condition, and `make lint`, `make test`, and `make security` pass.
 
 ## Security considerations
 - Auth/authz impact: Slightly widens auto-approval to a second owner-only branch prefix. A non-owner PR from a `hermes/` branch is still not approved, because the owner check is ANDed with the parenthesised prefix check.
-- Input handling or injection risk: None; the condition compares event fields and the step only interpolates `html_url`, as before. No PR code is checked out under `pull_request_target`.
+- Input handling or injection risk: None; the condition compares event fields and the step only interpolates `html_url`, as before. No PR code is checked out. Packet 20 moved the trigger to `pull_request` and kept this rule.
 - Secrets or credential handling: None; still uses the scoped `github.token`.
 - Data exposure or privacy impact: None.
 - File system access impact: None.

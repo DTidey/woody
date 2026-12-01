@@ -10,7 +10,7 @@
 
 ## Acceptance criteria
 - [x] AC1: The `auto-approve` job condition requires `github.event.pull_request.user.login == github.repository_owner` AND a head ref starting with `codex/` or `hermes/` (the OR is parenthesised so the owner check always applies).
-- [x] AC2: The workflow trigger (`pull_request_target` on `main`), permissions (`pull-requests: write`), and approve step are unchanged, and the workflow YAML parses.
+- [x] AC2: The workflow trigger (`pull_request_target` on `main` in packet 17, `pull_request` since packet 20), permissions (`pull-requests: write`), and approve step are unchanged, and the workflow YAML parses.
 - [x] AC3: `tests/test_security_workflow_docs.py` asserts the full parenthesised condition, and `make lint`, `make test`, and `make security` pass.
 
 ## Security review

@@ -1,12 +1,14 @@
 name: Auto-approve maintenance PRs
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
 
 permissions:
   pull-requests: write
 
+# GitHub runs this file from the PR merge commit. Keep every job free of any
+# checkout step and of any step that runs PR code.
 jobs:
   auto-approve:
     if: >-

@@ -12,6 +12,7 @@ Release policy:
 
 ### Added
 - Added a changelog and documented the explicit-release workflow.
+- Adopted Conventional Commits 1.0.0 for commit messages and PR titles. The new `PR Title Check` workflow checks PR titles and skips Dependabot PRs.
 
 ### Changed
 - The auto-approve workflow now also approves repository-owner PRs from `hermes/` branches, alongside `codex/`.

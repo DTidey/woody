@@ -11,9 +11,12 @@
 - PR draft path: `.ai/pr-description/19-conventional-commits-pr-title-check.md`
 
 ## Acceptance criteria
-- [x] AC1: `AGENTS.md` has the section `## Commit and PR Title Convention` before `## PR Requirements`, with the format, the 11 types, the subject rules, breaking changes, the body, squash merges and the Dependabot exemption.
+- [x] AC1: `AGENTS.md` has the section `## Commit and PR Title Convention` before `## PR Requirements`. The section states these rules:
+  - The format and the 11 types.
+  - The subject rules and breaking changes.
+  - The body, squash merges and the Dependabot exemption.
 - [x] AC2: `## PR Requirements` in `AGENTS.md` contains the line "PR title follows the Commit and PR Title Convention (checked by `PR Title Check`)."
-- [x] AC3: `.github/workflows/pr-title-check.yml` has `name: "PR Title Check"` and the trigger `pull_request_target` with the types `opened`, `edited`, `synchronize` and `reopened`.
+- [x] AC3: `.github/workflows/pr-title-check.yml` has `name: "PR Title Check"` and the trigger `pull_request` with the types `opened`, `edited`, `synchronize` and `reopened`.
 - [x] AC4: The workflow has the top-level permissions `pull-requests: read` and no other permission. No step checks out or runs PR code.
 - [x] AC5: The workflow has one job `main`, named `Validate PR title`, with `runs-on: ubuntu-latest` and the Dependabot `if`.
 - [x] AC6: The job step uses `amannn/action-semantic-pull-request@v6` with `GITHUB_TOKEN`, the 11 types, `requireScope: false`, `subjectPattern: ^(?![A-Z]).+$` and a `subjectPatternError`.
@@ -27,7 +30,7 @@
 - [ ] Secrets or credential handling changed
 - [x] Input validation, data exposure, file access, network access, or dependencies changed
 - Reviewer focus:
-  - The workflow uses `pull_request_target`. Confirm that it has no checkout step and no `run:` step.
+  - The workflow uses `pull_request`. Confirm that it has no checkout step and no `run:` step.
   - Confirm that the permissions are `pull-requests: read` only.
   - The workflow adds the third-party action `amannn/action-semantic-pull-request`, pinned to the major tag `v6`.
 
@@ -43,9 +46,9 @@
 - New check, not required: `PR Title Check / Validate PR title`.
 
 ## Changelog
-- [x] Add to `CHANGELOG.md` under `## Unreleased` if this change should be called out before the next explicit release.
+- [x] Added to `CHANGELOG.md` under `## Unreleased`, to call out this change before the next explicit release.
 
 ## Open Risks
 - The workflow does not enforce the 72-character header limit or the `BREAKING CHANGE:` footer. Reviewers check them by hand.
-- The workflow runs only after it lands on `main`, because `pull_request_target` uses the workflow file from the base branch. Thus this PR does not run the check on itself.
+- The workflow uses the workflow file from the PR branch. Thus a PR can change or remove the check. Reviewers must check changes to `.github/workflows/pr-title-check.yml`.
 - The action is pinned to a major tag, not to a commit SHA. A compromised tag can change the action code. The read-only token limits the effect.

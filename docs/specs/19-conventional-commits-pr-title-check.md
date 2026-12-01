@@ -46,7 +46,7 @@ Out of scope / non-goals:
   - `CHANGELOG.md`
 
 ### Inputs / outputs
-- Inputs: `pull_request_target` events of the types `opened`, `edited`, `synchronize` and `reopened`.
+- Inputs: `pull_request` events of the types `opened`, `edited`, `synchronize` and `reopened`.
 - Outputs: the check `PR Title Check / Validate PR title` passes or fails on the PR title.
 - Error handling: the action reports the failure reason on the check run. For a subject that starts with an uppercase letter, the error text is the value of `subjectPatternError`.
 
@@ -70,7 +70,7 @@ Out of scope / non-goals:
   - Squash merges use the PR title as the commit subject on `main`. Thus the PR title must follow the same format.
   - Dependabot PRs are exempt from the title check. Dependabot titles start with `Bump`, in upper case.
 - AC2: `## PR Requirements` in `AGENTS.md` contains the line "PR title follows the Commit and PR Title Convention (checked by `PR Title Check`)."
-- AC3: `.github/workflows/pr-title-check.yml` has `name: "PR Title Check"` and the trigger `pull_request_target` with the types `opened`, `edited`, `synchronize` and `reopened`.
+- AC3: `.github/workflows/pr-title-check.yml` has `name: "PR Title Check"` and the trigger `pull_request` with the types `opened`, `edited`, `synchronize` and `reopened`.
 - AC4: The workflow has the top-level permissions `pull-requests: read` and no other permission. No step checks out or runs PR code.
 - AC5: The workflow has one job `main`, named `Validate PR title`, with `runs-on: ubuntu-latest` and `if: github.event.pull_request.user.login != 'dependabot[bot]'`.
 - AC6: The job step uses `amannn/action-semantic-pull-request@v6` with the env `GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}`. Its inputs are:
@@ -82,7 +82,7 @@ Out of scope / non-goals:
 - AC8: A test asserts that `AGENTS.md` contains the section from AC1 and lists the 11 types. `make lint`, `make test` and `make security` pass.
 
 ## Security considerations
-- Auth/authz impact: The workflow uses `pull_request_target`, so it runs with a token from the base repository. The token has `pull-requests: read` only. It cannot write to the repository or to the PR.
+- Auth/authz impact: The workflow uses `pull_request`. The token has `pull-requests: read` only. It cannot write to the repository or to the PR. For a PR from a fork, GitHub gives a read-only token and no secrets.
 - Input handling or injection risk: The PR title is untrusted input. The action reads it from the event payload. No `run:` step interpolates the title into a shell. The workflow has no checkout step, so it never runs PR code.
 - Secrets or credential handling: The workflow uses the scoped `secrets.GITHUB_TOKEN` only. It uses no other secret.
 - Data exposure or privacy impact: None.
@@ -108,6 +108,10 @@ Out of scope / non-goals:
 - AC8 -> `tests/test_pr_title_check.py::test_agents_md_documents_commit_and_pr_title_convention`, `make lint`, `make test`, `make security`
 
 ## Decision log
-- 2026-12-01: We use `pull_request_target` so the check also runs for PRs from forks. The safe use depends on the absence of a checkout step.
+- 2026-12-01: We use `pull_request`, not `pull_request_target`. Reasons:
+  - From 2026-12-02, GitHub blocks `pull_request_target` by default in public repositories.
+  - `pull_request` does not give the base repository context to PR code.
+  - The check reads only the PR title.
+  - The check also runs on the PR that adds the workflow.
 - 2026-12-01: We pin the action to `v6`, the latest major tag. The existing tests accept any major version of an action, so Dependabot bumps do not break them.
 - 2026-12-01: The `PR Title Check` status is not a required check. The repository owner decides this in the GitHub ruleset.

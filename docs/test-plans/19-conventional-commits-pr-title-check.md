@@ -16,7 +16,7 @@ Spec: `docs/specs/19-conventional-commits-pr-title-check.md`
   - The section lists the 11 types.
   - The section states the 72-character limit, the `BREAKING CHANGE:` footer and the Dependabot exemption.
 - AC2: `test_agents_md_pr_requirements_reference_title_check` asserts the PR title line in `## PR Requirements`. It also asserts that `## GitHub Enforcement` does not name `PR Title Check`.
-- AC3: `test_workflow_name_and_trigger` asserts the workflow name and the four `pull_request_target` types.
+- AC3: `test_workflow_name_and_trigger` asserts the workflow name and the four `pull_request` types.
 - AC4: `test_workflow_permissions_are_read_only_and_no_checkout` asserts these items:
   - The top-level permissions are `pull-requests: read` only.
   - The job has no permissions of its own.
@@ -45,4 +45,4 @@ Spec: `docs/specs/19-conventional-commits-pr-title-check.md`
 - Flaky risks: None.
 - Determinism considerations: The tests read files from the repository only. They use no network.
 - The tests check the rule with Python `re`. The action uses JavaScript regular expressions. The two engines give the same result for these patterns.
-- Manual check after merge: open a PR with a bad title and confirm that `PR Title Check / Validate PR title` fails.
+- Manual check: this PR runs `PR Title Check / Validate PR title` on itself. Change the PR title to a bad title and confirm that the check fails.

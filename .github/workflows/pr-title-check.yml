@@ -1,7 +1,7 @@
 name: "PR Title Check"
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - edited
@@ -15,7 +15,7 @@ jobs:
   main:
     name: Validate PR title
     runs-on: ubuntu-latest
-    # Never check out or run PR code here: pull_request_target runs with base-repo context.
+    # The check reads only the PR title: do not add a checkout or run step.
     if: github.event.pull_request.user.login != 'dependabot[bot]'
     steps:
       - uses: amannn/action-semantic-pull-request@v6

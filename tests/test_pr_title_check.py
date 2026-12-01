@@ -58,8 +58,8 @@ def test_workflow_name_and_trigger() -> None:
     workflow = _workflow()
     assert workflow["name"] == "PR Title Check"
     triggers = _triggers(workflow)
-    assert list(triggers) == ["pull_request_target"]
-    assert triggers["pull_request_target"]["types"] == [
+    assert list(triggers) == ["pull_request"]
+    assert triggers["pull_request"]["types"] == [
         "opened",
         "edited",
         "synchronize",

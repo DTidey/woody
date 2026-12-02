@@ -9,7 +9,7 @@ Spec: `docs/specs/17-auto-approve-hermes-branches.md`
 
 ## Acceptance criteria coverage
 - AC1: `test_github_guardrails_files_exist_and_match_documented_checks` asserts the owner check followed by `(codex/ || hermes/)` in parentheses.
-- AC2: The same test still asserts `pull_request_target:`, `branches: [main]`, `pull-requests: write`, and the `gh pr review ... --approve` step; `python -c "import yaml; yaml.safe_load(open('.github/workflows/auto-approve-own-prs.yml'))"` succeeds.
+- AC2: The same test still asserts the trigger (`pull_request_target:` in packet 17, `pull_request:` since packet 20), `branches: [main]`, `pull-requests: write`, and the `gh pr review ... --approve` step; `python -c "import yaml; yaml.safe_load(open('.github/workflows/auto-approve-own-prs.yml'))"` succeeds.
 - AC3: Run `make lint`, `make test`, `make security`.
 
 ## Edge cases

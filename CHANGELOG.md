@@ -16,6 +16,7 @@ Release policy:
 
 ### Changed
 - The auto-approve workflow now also approves repository-owner PRs from `hermes/` branches, alongside `codex/`.
+- The auto-approve and Dependabot auto-manage workflows now run on `pull_request`, not `pull_request_target`. From 2026-12-02, GitHub blocks `pull_request_target` by default in public repositories.
 
 ### Fixed
 - `GET /api/candles/series` no longer times out on the production TimescaleDB hypertable: it lists series with candles in the last 7 days and caches the result in-process for 10 minutes. Series with no candles in that window are no longer listed.

@@ -2,6 +2,8 @@ name: CI
 
 on:
   pull_request:
+    # `edited` re-runs validate_pr.py when the PR title, body or base branch changes.
+    types: [opened, edited, synchronize, reopened]
   push:
     branches: [main]
 

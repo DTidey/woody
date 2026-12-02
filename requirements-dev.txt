@@ -195,7 +195,7 @@ typing-inspection==0.4.4
     #   pydantic-settings
 urllib3==2.8.0
     # via requests
-uvicorn[standard]==0.54.0
+uvicorn[standard]==0.55.0
     # via -r requirements.in
 uvloop==0.23.0
     # via uvicorn

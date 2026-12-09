@@ -45,7 +45,7 @@ defusedxml==0.7.1
     # via py-serializable
 distlib==0.4.4
     # via virtualenv
-fastapi==0.165.0
+fastapi==0.165.2
     # via -r requirements.in
 filelock==4.2.4
     # via
